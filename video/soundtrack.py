@@ -6,6 +6,7 @@
     python3 soundtrack.py out.wav film4      # film 4, "The Pearl"
     python3 soundtrack.py out.wav film5      # film 5, the playful one
     python3 soundtrack.py out.wav film6      # film 6, "Ask Chrysa"
+    python3 soundtrack.py out.wav film7      # film 7, the product film
 
 All three share one motif (an electric-piano arpeggio over a soft pad, 100 BPM) so the
 series sounds like one family: film 2 sits a tone higher for the morning, film 3 starts
@@ -15,7 +16,7 @@ import numpy as np, wave, sys
 
 SR = 48000
 FILM = sys.argv[2] if len(sys.argv) > 2 else 'launch'
-DUR = {'launch': 19.0, 'film2': 16.2, 'film3': 16.1, 'film4': 18.9, 'film5': 17.4, 'film6': 21.0}[FILM]
+DUR = {'launch': 19.0, 'film2': 16.2, 'film3': 16.1, 'film4': 18.9, 'film5': 17.4, 'film6': 21.0, 'film7': 24.0}[FILM]
 N = int(SR * DUR)
 L = np.zeros(N); R = np.zeros(N)
 rng = np.random.default_rng(3)
@@ -237,6 +238,25 @@ elif FILM == 'film6':
     for i in range(10): add(pop(900 + (i % 5) * 140), 17.0 + i * 0.13, -0.6 + (i % 5) * 0.3, 0.13)   # the flurry
     add(thud(), 17.65, 0, 0.18); add(chime(hz(81)), 17.68, 0, 0.07)
     close(18.8, 19.3)
+
+elif FILM == 'film7':
+    bed([(0, F_MAJ)], 4.35, 21.5)
+    add(pop(660), 0.2, 0, 0.24); add(epiano(hz(84), 2), 0.25, 0, 0.12)            # meet Chrysa
+    for i in range(12): add(pop(700 + (i % 6) * 110), 2.45 + i * 0.06, -0.7 + (i % 6) * 0.28, 0.1)   # platforms arrive
+    t = t_(0.55); add(np.sin(2 * np.pi * np.cumsum(300 * 2 ** (t / 0.25)) / SR) * np.sin(np.pi * t / 0.55), 3.2, 0, 0.04)
+    add(chime(hz(84)), 3.65, 0, 0.08)                                               # one dashboard
+    for at in (4.3, 6.8, 19.85, 21.4): add(whoosh(0.5), at, 0, 0.15)
+    for a in (5.2, 5.4, 5.6): add(pop(980), a, 0.2, 0.16)                           # alerts
+    add(pop(1400), 6.3, 0, 0.22)                                                    # drafted
+    for k, a in enumerate((7.0, 10.0, 13.0, 16.3)):                                 # each step
+        add(epiano(hz((72, 76, 79, 84)[k]), 1.2), a + 0.05, 0, 0.14)
+        add(whoosh(0.35), a - 0.2, 0.3, 0.1)
+    for a in (7.45, 7.8, 8.15): add(tick(), a, 0, 0.35)                             # memories
+    for i in range(6): add(tick(), 10.5 + i * 0.15, 0, 0.3)                         # bars grow
+    for i in range(6): add(tick(), 14.8 + i * 0.18, 0.2, 0.3)                       # weeks
+    for a in (16.75, 17.05, 17.35): add(pop(820), a, -0.2, 0.14)                    # creators
+    add(pop(1400), 18.6, 0, 0.26); add(chime(hz(86)), 18.65, 0, 0.08); sparkle(18.7, n=20, spread=1.0)
+    close(21.65, 22.15)
 
 def room(x):
     y = x.copy()
