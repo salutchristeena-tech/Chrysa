@@ -7,6 +7,7 @@
     python3 soundtrack.py out.wav film5      # film 5, the playful one
     python3 soundtrack.py out.wav film6      # film 6, "Ask Chrysa"
     python3 soundtrack.py out.wav film7      # film 7, the product film
+    python3 soundtrack.py out.wav film8      # film 8, "The Lost Lesson"
 
 All three share one motif (an electric-piano arpeggio over a soft pad, 100 BPM) so the
 series sounds like one family: film 2 sits a tone higher for the morning, film 3 starts
@@ -16,7 +17,7 @@ import numpy as np, wave, sys
 
 SR = 48000
 FILM = sys.argv[2] if len(sys.argv) > 2 else 'launch'
-DUR = {'launch': 19.0, 'film2': 16.2, 'film3': 16.1, 'film4': 18.9, 'film5': 17.4, 'film6': 21.0, 'film7': 24.0}[FILM]
+DUR = {'launch': 19.0, 'film2': 16.2, 'film3': 16.1, 'film4': 18.9, 'film5': 17.4, 'film6': 21.0, 'film7': 24.0, 'film8': 18.5}[FILM]
 N = int(SR * DUR)
 L = np.zeros(N); R = np.zeros(N)
 rng = np.random.default_rng(3)
@@ -257,6 +258,24 @@ elif FILM == 'film7':
     for a in (16.75, 17.05, 17.35): add(pop(820), a, -0.2, 0.14)                    # creators
     add(pop(1400), 18.6, 0, 0.26); add(chime(hz(86)), 18.65, 0, 0.08); sparkle(18.7, n=20, spread=1.0)
     close(21.65, 22.15)
+
+elif FILM == 'film8':
+    bed([(0, F_MAJ), (2.4, A_MIN), (9.6, F_MAJ)], 10.2, 16.0)
+    add(pop(660), 0.4, 0, 0.18); add(chime(hz(84)), 1.25, 0, 0.08)                 # the win
+    add(whoosh(0.5), 2.4, 0, 0.12)
+    add(pop(520), 3.0, 0, 0.2)                                                      # the lesson becomes a file
+    for i in range(11): add(pop(300 + (i % 4) * 60) * 0.9, 3.55 + i * 0.16 + 0.42, rng.uniform(-.6, .6), 0.16)   # files thud down
+    add(thud(), 5.4, 0, 0.2)
+    add(whoosh(0.5), 6.15, 0, 0.15)
+    for i in range(6): add(tick(), 7.0 + i * 0.42, 0.1, 0.25)                       # the blinking cursor
+    add(pad(hz(45), 2.0), 6.6, 0, 0.06)
+    add(pop(660), 8.8, 0, 0.22); add(epiano(hz(84), 2), 8.85, 0, 0.12)             # Chrysa
+    add(whoosh(0.8), 10.15, 0, 0.22)                                                # the pile blows away
+    for i, n in enumerate((72, 76, 79, 84)): add(epiano(hz(n), 1.0), 10.45 + i * 0.1, 0, 0.12)   # the lesson rises
+    add(pop(980), 11.6, 0.2, 0.14); add(pop(1180), 11.85, 0.2, 0.14)
+    add(pop(1400), 13.2, 0, 0.24); add(chime(hz(86)), 13.25, 0, 0.08); sparkle(13.3, n=18, spread=0.9)
+    for at in (14.5, 16.0): add(whoosh(0.5), at, 0, 0.15)
+    close(16.2, 16.7)
 
 def room(x):
     y = x.copy()

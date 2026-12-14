@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Lost Lesson</title>
+<link rel="stylesheet" href="film.css">
+<style>
+  .abs{position:absolute}
+  /* 1 the lesson */
+  #lesson{width:860px;background:#FFFDFA;border-radius:40px;padding:48px 52px;box-shadow:0 30px 70px rgba(35,24,21,.12);text-align:left}
+  html.v #lesson{width:740px}
+  #lesson .e{font-size:26px;font-weight:600;color:var(--gold);letter-spacing:2px}
+  #lesson .b{font-size:84px;letter-spacing:-0.03em;line-height:1.05;margin-top:16px}
+  html.v #lesson .b{font-size:72px}
+  #lesson .s{font-size:32px;color:var(--soft);margin-top:12px}
+  #stamp{display:inline-block;margin-top:30px;font-size:28px;font-weight:600;color:var(--green);background:#E3EFDF;border-radius:999px;padding:12px 24px}
+  #cap1{position:absolute;left:0;right:0;text-align:center}
+
+  /* files */
+  .fi{position:absolute;display:flex;align-items:center;gap:16px;background:#FFFDFA;border:2px solid #E4DACE;border-radius:24px;padding:18px 26px;white-space:nowrap;box-shadow:0 12px 30px rgba(35,24,21,.12);font-size:34px;transform-origin:50% 50%}
+  html.v .fi{font-size:28px;padding:14px 20px}
+  .fi i{width:54px;height:54px;border-radius:14px;color:#fff;font-style:normal;font-weight:700;font-size:20px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  #capT{position:absolute;left:0;right:0;text-align:center}
+
+  /* 3 dark */
+  #dark{background:var(--dark);color:#F7F1EA}
+  #d1{font-size:30px;font-weight:600;color:#E8C77E;letter-spacing:2px}
+  #d2{font-size:96px;letter-spacing:-0.03em;margin-top:10px}
+  html.v #d2{font-size:76px}
+  #doc{width:760px;height:220px;background:#2A211D;border-radius:30px;margin-top:48px;padding:34px 40px;text-align:left}
+  html.v #doc{width:700px}
+  #doc .t{font-size:30px;font-weight:600;color:#BFB1A6}
+  #doc .l{display:flex;align-items:center;margin-top:28px;font-size:30px;color:#8F837A}
+  #caret{width:4px;height:40px;background:#E8C77E;display:inline-block}
+  #d3{font-size:44px;color:#8F837A;margin-top:44px}
+
+  /* 4 remember */
+  #m4{width:240px;height:230px;object-fit:contain}
+  #c4{font-size:72px;letter-spacing:-0.025em;margin-top:18px}
+
+  /* 5 memory card */
+  #mem{width:880px;background:#FFFDFA;border-radius:40px;padding:44px 50px;box-shadow:0 30px 80px rgba(35,24,21,.16);text-align:left}
+  html.v #mem{width:760px;padding:40px 40px}
+  #mem .hd{display:flex;justify-content:space-between;align-items:center}
+  #mem .hd b{font-size:30px;font-weight:600;display:flex;align-items:center;gap:14px}
+  #mem .hd img{width:48px;height:46px;object-fit:contain}
+  .samp{font-size:20px;font-weight:600;color:#9A8E84;background:#F1E9DE;border-radius:999px;padding:6px 14px}
+  #mem .k{font-size:24px;font-weight:600;color:var(--gold);letter-spacing:2px;margin-top:30px}
+  #mem .q{font-size:50px;line-height:1.12;letter-spacing:-0.02em;margin-top:10px}
+  #mem .div{height:2px;background:#EFE6DA;margin:30px 0 0}
+  #mem .k2{font-size:24px;font-weight:600;color:var(--blue);letter-spacing:2px;margin-top:28px}
+  #mem .r{font-size:34px;line-height:1.3;color:#4A3D36;margin-top:10px}
+  #ready{display:inline-block;margin-top:28px;font-size:28px;font-weight:600;color:#FFF8EE;background:var(--ink);border-radius:999px;padding:14px 30px}
+
+  #gold{background:var(--gold)}
+  #goldT{color:#FFF8EE}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="cap1" class="mid">A launch goes brilliantly.</div>
+  <div id="s1" class="scene">
+    <div id="lesson">
+      <div class="e">SPRING 2025 · LAUNCH RESULTS</div>
+      <div class="b">Creators beat paid 2.4×</div>
+      <div class="s">on cost per customer.</div>
+      <span id="stamp">Lesson learned ✓</span>
+    </div>
+  </div>
+
+  <div id="pile"></div>
+  <div id="capT" class="big"></div>
+
+  <div id="dark" class="panel" style="flex-direction:column">
+    <div id="d1">SPRING 2026</div>
+    <div id="d2">New brief. Blank page.</div>
+    <div id="doc"><div class="t">Spring launch plan</div><div class="l"><span id="caret"></span></div></div>
+    <div id="d3">The same lessons, paid for twice.</div>
+  </div>
+
+  <div id="s4" class="scene">
+    <img id="m4" class="mascot" src="chrysa-cut.png" alt="">
+    <div id="c4">Unless someone remembers.</div>
+  </div>
+
+  <div id="s5" class="scene">
+    <div id="mem">
+      <div class="hd"><b><img src="chrysa-cut.png" alt="">Campaign memory</b><span class="samp">Sample data</span></div>
+      <div class="k">SPRING 2025</div>
+      <div class="q">Creators beat paid 2.4× on cost per customer.</div>
+      <div class="div"></div>
+      <div class="k2" id="pk">PLAN FOR SPRING 2026</div>
+      <div class="r" id="pr">Lead with creators. Three shortlisted at 88–94% audience fit.</div>
+      <span id="ready">Building plan…</span>
+    </div>
+  </div>
+  <canvas id="conf" class="conf"></canvas>
+
+  <div id="gold" class="panel"><div id="goldT" class="big">Every campaign smarter than the last.</div></div>
+
+  <div id="end" class="scene">
+    <div class="logo"><img id="endImg" src="chrysa-cut.png" alt=""><span id="endWord"></span></div>
+    <div class="sub" id="endSub">Your campaign command centre.</div>
+    <div class="url" id="endUrl">chrysa.ai</div>
+  </div>
+  <div id="grain"></div>
+</div>
+<script src="film.js"></script>
+<script>
+const DUR = 18.5;
+// the buried lesson, then everything that lands on top of it
+const FILES = [
+  ['P', '#E2603A', 'Spring_Results_FINAL_v7.pptx'],
+  ['A', '#C98F34', 'Agency_wrap_report.pdf'],
+  ['@', '#7A3B2B', 'Re: Re: Fwd: creator invoices'],
+  ['X', '#5E8A5F', 'Budget_Q2_v3.xlsx'],
+  ['M', '#41628F', 'Meta Ads export.csv'],
+  ['G', '#4A78C2', 'GA4 · 14 open tabs'],
+  ['K', '#1B1411', 'Klaviyo report'],
+  ['N', '#93A18E', 'Launch notes (2).docx'],
+  ['@', '#7A3B2B', 'Re: which creator was it?'],
+  ['P', '#E2603A', 'Summer_deck_draft.pptx'],
+  ['T', '#B24A7C', 'TikTok analytics.png'],
+  ['D', '#41628F', 'Dashboards_final_FINAL.pdf'],
+];
+let sd = 3; const Rr = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
+const baseY = SH * (V ? 0.7 : 0.78);
+const pile = FILES.map(([ic, c, nm], i) => {
+  const d = document.createElement('div'); d.className = 'fi'; d.innerHTML = `<i style="background:${c}">${ic}</i>${nm}`; $('pile').appendChild(d);
+  const row = i === 0 ? 0 : 1 + Math.floor((i - 1) / 3), col = i === 0 ? 0 : ((i - 1) % 3) - 1;
+  const spread = V ? 200 : 420;
+  return { el: d, i, tx: SW / 2 + col * spread + (Rr() - 0.5) * 60, ty: baseY - row * (V ? 70 : 78), r: (Rr() - 0.5) * 16,
+    t: i === 0 ? 3.0 : 3.55 + (i - 1) * 0.16, ex: (Rr() - 0.5) * 2 * SW, ey: -SH * (0.3 + Rr() * 0.5) };
+});
+const conf = makeConfetti($('conf'), V ? 120 : 140, 91);
+let capText = '';
+
+function render(t) {
+  // 1 · the lesson (0 - 3.0)
+  vis($('s1'), t < 3.2);
+  $('cap1').style.top = (SH * (V ? 0.2 : 0.12)) + 'px';
+  fade($('cap1'), eout(seg(t, 0.2, 0.6)) * (1 - seg(t, 2.2, 2.5)), 18);
+  const lp = eout(seg(t, 0.35, 0.85));
+  const shrink = eio(seg(t, 2.35, 3.0));
+  const L = $('lesson');
+  L.style.opacity = lp * (1 - seg(t, 2.75, 3.0));
+  L.style.transform = `translateY(${(1 - lp) * 40 + shrink * (baseY - SH / 2)}px) scale(${lerp(0.94, 1, lp) * lerp(1, 0.35, shrink)})`;
+  const sp = seg(t, 1.2, 1.5);
+  $('stamp').style.opacity = sp; $('stamp').style.transform = `scale(${lerp(1.6, 1, eout(sp))}) rotate(${(1 - sp) * -8}deg)`;
+
+  // 2 · buried (3.0 - 6.3), seen again (8.6 - 10.6)
+  const blow = eio(seg(t, 10.2, 10.9));
+  pile.forEach(f => {
+    const shown = (t >= f.t && t < 6.35) || (t >= 8.6 && t < 11.0);
+    vis(f.el, shown);
+    if (!shown) return;
+    const w = f.el.offsetWidth, h = f.el.offsetHeight;
+    const dp = seg(t, f.t, f.t + 0.45);
+    let x = f.tx - w / 2, y = lerp(-120, f.ty, Math.min(1, dp * dp * 1.0 + 0.0)) - h / 2;
+    if (dp >= 1) y = f.ty - h / 2 - Math.sin(seg(t, f.t + 0.45, f.t + 0.7) * Math.PI) * 10;
+    let rot = f.r, sc = 1, op = 1;
+    if (f.i === 0) {          // the lesson file: born from the card, then buried; later it rises
+      op = seg(t, 2.85, 3.05);
+      const rise = eio(seg(t, 10.2, 10.85));
+      y = lerp(y, SH / 2 - h / 2, rise); x = lerp(x, SW / 2 - w / 2, rise); rot = lerp(f.r, 0, rise); sc = lerp(1, 1.3, rise);
+      op *= 1 - seg(t, 10.75, 10.95);
+      f.el.style.zIndex = t > 10.2 ? 50 : 1;
+      f.el.style.borderColor = t > 10.2 ? '#C98F34' : '#E4DACE';
+    } else {
+      x += f.ex * blow; y += f.ey * blow; rot += blow * 40 * (f.ex > 0 ? 1 : -1); op = 1 - seg(blow, 0.4, 1);
+      f.el.style.zIndex = 2 + f.i;
+    }
+    // when the pile returns it sits dimmed behind the mascot, then brightens as Chrysa digs in
+    let dim = 1;
+    if (t >= 8.6 && t < 10.2) dim = 0.45 * seg(t, 8.6, 9.0);
+    else if (t >= 10.2) dim = lerp(0.45, 1, seg(t, 10.2, 10.35));
+    f.el.style.left = x + 'px'; f.el.style.top = y + 'px';
+    f.el.style.opacity = op * dim;
+    f.el.style.transform = `rotate(${rot}deg) scale(${sc})`;
+  });
+  // caption over the pile
+  const cap = $('capT');
+  cap.style.top = (SH * (V ? 0.2 : 0.14)) + 'px';
+  const txt = t < 4.95 ? 'Then it ends up here.' : 'And everyone moves on.';
+  if (txt !== capText) { cap.textContent = txt; capText = txt; }
+  const c1 = eout(seg(t, 3.45, 3.8)) * (1 - seg(t, 4.75, 4.95)), c2 = eout(seg(t, 4.95, 5.3)) * (1 - seg(t, 6.0, 6.25));
+  fade(cap, t < 4.95 ? c1 : c2, 20); vis(cap, t > 3.4 && t < 6.3);
+
+  // 3 · dark (6.2 - 8.7)
+  panel($('dark'), t, 6.2, 8.45, 'up', 'down');
+  fade($('d1'), eout(seg(t, 6.45, 6.8)), 18);
+  fade($('d2'), eout(seg(t, 6.6, 7.0)), 24);
+  fade($('doc'), eout(seg(t, 6.85, 7.25)), 24);
+  $('caret').style.opacity = Math.floor(t * 2.4) % 2 ? 0.15 : 1;
+  fade($('d3'), eout(seg(t, 7.5, 7.9)), 18);
+
+  // 4 · unless someone remembers (8.6 - 10.4)
+  vis($('s4'), t > 8.6 && t < 10.6);
+  $('s4').style.justifyContent = 'flex-start'; $('s4').style.paddingTop = (SH * (V ? 0.2 : 0.14)) + 'px';
+  const mp = seg(t, 8.75, 9.35);
+  $('m4').style.opacity = clamp(mp * 2) * (1 - seg(t, 10.2, 10.5));
+  $('m4').style.transform = `scale(${lerp(0.5, 1, back(mp))}) rotate(${(1 - eout(mp)) * -10 + Math.sin(t * 2.4) * 1.5}deg)`;
+  fade($('c4'), eout(seg(t, 9.05, 9.45)) * (1 - seg(t, 10.2, 10.45)), 22);
+
+  // 5 · the memory and the plan (10.7 - 14.7)
+  vis($('s5'), t > 10.7 && t < 14.75);
+  const mm = eout(seg(t, 10.75, 11.2));
+  $('mem').style.opacity = mm * (1 - seg(t, 14.45, 14.7));
+  $('mem').style.transform = `scale(${lerp(0.85, 1, back(mm))})`;
+  fade($('pk'), eout(seg(t, 11.6, 11.95)), 14, 6);
+  fade($('pr'), eout(seg(t, 11.8, 12.2)), 18, 8);
+  const r = $('ready'); fade(r, eout(seg(t, 12.3, 12.6)), 12, 4);
+  if (t >= 13.2) { r.textContent = 'Plan ready ✓'; r.style.background = '#3C7A4A'; } else { r.textContent = 'Building plan…'; r.style.background = '#231815'; }
+  const rp = seg(t, 13.1, 13.3); r.style.transform = `scale(${1 - Math.sin(rp * Math.PI) * 0.08})`;
+  conf(t - 13.25);
+
+  // 6 · gold, 7 · end
+  panel($('gold'), t, 14.55, 16.05, 'right', 'left');
+  fade($('goldT'), eout(seg(t, 14.8, 15.15)) * (1 - seg(t, 15.9, 16.05)), 20);
+  endCard(t, 16.2);
+}
+boot(render, DUR);
+</script>
+</body>
+</html>
